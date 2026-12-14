@@ -249,7 +249,7 @@ function seo($, page) {
     ['meta', { name: 'twitter:title', content: meta.heading }]
   )
   const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': meta.graph(meta.description) }).replace(/</g, '\\u003c')
-  const html = tags.map(([tag, attrs]) => '<' + tag + Object.entries(attrs).map(([k, v]) => ' ' + k + '="' + escape(v) + '"').join('') + '>').join('\n') + '\n<script type="application/ld+json">' + graph + '</script>'
+  const html = tags.map(([tag, attrs]) => '<' + tag + Object.entries(attrs).map(([k, v]) => ' ' + k + '="' + escape(v) + '"').join('') + '>').join('\n') + '\n<script type="application/ld+json">' + graph + '</script>\n<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="f6a81d49-dc5e-4d86-bc47-6bc9b20ac5b0"></script>'
   $('head meta[name="description"], head link[rel="canonical"], head link[rel="icon"], head link[rel="apple-touch-icon"]').remove()
   $('title').text(meta.title).after('\n' + html)
 }
