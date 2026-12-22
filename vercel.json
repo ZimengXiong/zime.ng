@@ -86,7 +86,7 @@
       "permanent": false
     },
     {
-      "source": "/blog/:path*",
+      "source": "/blog/(.*)",
       "destination": "/",
       "permanent": false
     },
