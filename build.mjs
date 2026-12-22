@@ -11,8 +11,6 @@ const origin = 'https://zimengxiong.com'
 const person = origin + '/#person'
 const website = origin + '/#website'
 const indexNowKey = '3c9e7a1f5b2d8e4a6c0f9b3d7e1a5c8f'
-const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
-const posts = []
 const urls = []
 const processed = new Map()
 const widths = [320, 640, 960, 1280, 1920]
@@ -117,40 +115,12 @@ function clean(text) {
   return text.replace(/`/g, '').replace(/\s+/g, ' ').trim()
 }
 
-function clip(text, max = 160) {
-  if (text.length <= max) return text
-  const cut = text.slice(0, max - 1)
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.—-]+$/, '') + '…'
-}
-
-function parseDate(text) {
-  const match = clean(text).match(/^(\d{1,2}) ([a-z]{3}) (\d{4})$/i)
-  if (!match || !months.includes(match[2].toLowerCase())) throw new Error('Unparseable post date: ' + text)
-  return new Date(Date.UTC(Number(match[3]), months.indexOf(match[2].toLowerCase()), Number(match[1])))
-}
-
-function day(date) {
-  return date.toISOString().slice(0, 10)
-}
-
 function committed(file) {
   try {
     return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null
   } catch {
     return null
   }
-}
-
-function excerpt($) {
-  let text = ''
-  for (const element of $('pre.m span.r')) {
-    const span = $(element)
-    const paragraph = clean(span.text())
-    if (paragraph.length < 60 || /^NOTE:/.test(paragraph) || span.children('b').length && clean(span.children('b').text()) === paragraph) continue
-    text = text ? text + ' ' + paragraph : paragraph
-    if (text.length >= 140) break
-  }
-  return clip(text)
 }
 
 function breadcrumbs(items) {
@@ -167,7 +137,7 @@ function seo($, page) {
       title: 'Zimeng Xiong',
       heading: 'Zimeng Xiong',
       type: 'website',
-      description: 'Zimeng Xiong (Alpaca Engineering) — software and hardware projects including PancakeSlicer, ExcaliDash, WinMux, Modelr, and technical writing.',
+      description: 'Zimeng Xiong (Alpaca Engineering) — software and hardware projects including PancakeSlicer, ExcaliDash, WinMux, and Modelr.',
       lastmod: committed(page),
       graph: description => [
         {
@@ -205,25 +175,6 @@ function seo($, page) {
         breadcrumbs([home, { name: 'Things', url }])
       ]
     }
-  } else if (route.startsWith('/blog/')) {
-    const heading = clean($('pre.m .ta b').first().text())
-    const date = parseDate($('pre.m .dt').first().text())
-    const description = excerpt($)
-    if (!heading || description.length < 100) throw new Error('Missing post metadata: ' + page)
-    const post = { title: heading, url, date, description }
-    posts.push(post)
-    meta = {
-      title: heading + ' — Zimeng Xiong',
-      heading,
-      type: 'article',
-      description,
-      date,
-      lastmod: day(date),
-      graph: description => [
-        { '@type': 'BlogPosting', '@id': url + '#article', headline: heading, description, datePublished: day(date), author: { '@id': person }, publisher: { '@id': person }, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, url, inLanguage: 'en', isPartOf: { '@id': website } },
-        breadcrumbs([home, { name: heading, url }])
-      ]
-    }
   } else {
     throw new Error('No SEO metadata for ' + page)
   }
@@ -232,17 +183,12 @@ function seo($, page) {
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1' }],
     ['link', { rel: 'canonical', href: url }],
     ['link', { rel: 'icon', href: '/alpaca.svg', type: 'image/svg+xml' }],
-    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'Zimeng Xiong', href: origin + '/feed.xml' }],
     ['meta', { property: 'og:site_name', content: 'Zimeng Xiong' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:type', content: meta.type }],
     ['meta', { property: 'og:url', content: url }],
     ['meta', { property: 'og:title', content: meta.heading }]
   ]
-  if (meta.date) {
-    tags.push(['meta', { property: 'article:published_time', content: day(meta.date) }])
-    tags.push(['meta', { property: 'article:author', content: origin + '/' }])
-  }
   tags.push(
     ['meta', { name: 'twitter:site', content: '@zimengxiong' }],
     ['meta', { name: 'twitter:creator', content: '@zimengxiong' }],
@@ -255,28 +201,19 @@ function seo($, page) {
 }
 
 async function discovery() {
-  posts.sort((a, b) => b.date - a.date || a.title.localeCompare(b.title))
   urls.sort((a, b) => a.url.localeCompare(b.url))
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(item => '  <url>\n    <loc>' + escape(item.url) + '</loc>\n' + (item.lastmod ? '    <lastmod>' + item.lastmod + '</lastmod>\n' : '') + '  </url>\n').join('') + '</urlset>\n'
-  const feed = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n' +
-    '  <title>Zimeng Xiong</title>\n  <link>' + origin + '/</link>\n  <description>Writing by Zimeng Xiong (Alpaca Engineering) on software, hardware, and tools.</description>\n  <language>en</language>\n' +
-    '  <lastBuildDate>' + posts[0].date.toUTCString() + '</lastBuildDate>\n  <atom:link href="' + origin + '/feed.xml" rel="self" type="application/rss+xml"/>\n' +
-    posts.map(post => '  <item>\n    <title>' + escape(post.title) + '</title>\n    <link>' + escape(post.url) + '</link>\n    <guid isPermaLink="true">' + escape(post.url) + '</guid>\n    <pubDate>' + post.date.toUTCString() + '</pubDate>\n    <author>me@zimengxiong.com (Zimeng Xiong)</author>\n    <description>' + escape(post.description) + '</description>\n  </item>\n').join('') +
-    '</channel>\n</rss>\n'
   const llms = '# Zimeng Xiong\n\n' +
-    '> Zimeng Xiong builds software and hardware projects and publishes under the name Alpaca Engineering, including the YouTube channel @alpacaengineering. This site (zimengxiong.com, also served at zime.ng) lists projects and technical writing.\n\n' +
+    '> Zimeng Xiong builds software and hardware projects and publishes under the name Alpaca Engineering, including the YouTube channel @alpacaengineering. This site (zimengxiong.com, also served at zime.ng) lists projects.\n\n' +
     '- Email: me@zimengxiong.com\n- GitHub: https://github.com/ZimengXiong\n- YouTube: https://www.youtube.com/@alpacaengineering\n- X: https://x.com/zimengxiong\n\n' +
     '## Projects\n\n' +
     '- [PancakeSlicer](https://pancake.cooking/): self-hostable, non-planar 3D printing slicer.\n' +
     '- [ExcaliDash](https://excalidash.xyz/): self-hosted Excalidraw workspace with saved drawings, collections, and real-time collaboration.\n' +
     '- [WinMux](https://www.winmux.dev/): batteries-included window manager for macOS.\n' +
     '- [Modelr](https://github.com/ZimengXiong/Modelr): image to 3D on your Mac.\n' +
-    '- [Things](' + origin + '/things/): full project list, including tinyTouch, swipeType, and hunyuan3D-mlx-swift.\n\n' +
-    '## Blog\n\n' +
-    posts.map(post => '- [' + post.title + '](' + post.url + '): ' + day(post.date)).join('\n') + '\n'
+    '- [Things](' + origin + '/things/): full project list, including tinyTouch, swipeType, and hunyuan3D-mlx-swift.\n'
   await writeFile(path.join(output, 'sitemap.xml'), sitemap)
-  await writeFile(path.join(output, 'feed.xml'), feed)
   await writeFile(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')
   await writeFile(path.join(output, 'llms.txt'), llms)
   await writeFile(path.join(output, indexNowKey + '.txt'), indexNowKey)

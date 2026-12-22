@@ -77,22 +77,27 @@
   "redirects": [
     {
       "source": "/blog",
-      "destination": "/#blog",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/blog/",
-      "destination": "/#blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/reading",
-      "destination": "/#reading",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/reading/",
-      "destination": "/#reading",
+      "destination": "/",
       "permanent": false
     },
     {
