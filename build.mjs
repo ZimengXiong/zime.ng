@@ -28,11 +28,17 @@ let encoded = 0
 const pages = []
 const assets = new Set()
 
+const passthroughDirs = new Set(['compliant-printer'])
+
 async function copySite(dir = '') {
   for (const entry of await readdir(dir || '.', { withFileTypes: true })) {
     if (entry.name.startsWith('.') || ['node_modules', 'dist'].includes(entry.name)) continue
     const file = path.join(dir, entry.name)
     if (entry.isDirectory()) {
+      if (!dir && passthroughDirs.has(entry.name)) {
+        await cp(file, path.join(output, file), { recursive: true })
+        continue
+      }
       await copySite(file)
     } else if (entry.isFile() && /\.(html|css|js|txt|png|jpe?g|gif|webp|avif|svg|ico|mp4|webm|woff2?|pdf|xml)$/i.test(file)) {
       await mkdir(path.join(output, dir), { recursive: true })
