@@ -1,0 +1,1 @@
+class o{off={};t=0;from(i,s){for(const t in s)this.off[t]=i[t]-s[t];this.t=1}stop(){this.t=0}step(i,s){this.t=Math.max(0,this.t-i/.6);const t=this.t*this.t*(3-2*this.t);if(t)for(const f in s)s[f]+=this.off[f]*t;return t}}export{o as G};
