@@ -140,6 +140,21 @@
       "permanent": false
     },
     {
+      "source": "/makerportfolio/scrapnc",
+      "destination": "/makerportfolio/scrapnc/",
+      "permanent": false
+    },
+    {
+      "source": "/scrapnc",
+      "destination": "/makerportfolio/scrapnc/",
+      "permanent": false
+    },
+    {
+      "source": "/scrapnc/",
+      "destination": "/makerportfolio/scrapnc/",
+      "permanent": false
+    },
+    {
       "source": "/blog",
       "destination": "/",
       "permanent": false
