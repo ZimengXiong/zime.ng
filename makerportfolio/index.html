@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maker Portfolio</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="/makerportfolio/assets/gallery-ChKqOH6y.js"></script>
+<script>if (location.hash.length > 1) document.documentElement.classList.add("open");</script>
+  <script type="module" crossorigin src="/makerportfolio/assets/gallery-Btud177c.js"></script>
   <link rel="modulepreload" crossorigin href="/makerportfolio/assets/three-D7Wi-kF4.js">
   <link rel="modulepreload" crossorigin href="/makerportfolio/assets/ui-D-O1mHjo.js">
-  <link rel="stylesheet" crossorigin href="/makerportfolio/assets/gallery-DpL5lFAN.css">
+  <link rel="stylesheet" crossorigin href="/makerportfolio/assets/gallery-D2boVVWZ.css">
   <link rel="preload" as="fetch" crossorigin href="/makerportfolio/assets/compliant-DYSfeY9a.bin">
   <link rel="preload" as="fetch" crossorigin href="/makerportfolio/assets/arms-CQbMVHr3.bin">
   <link rel="preload" as="fetch" crossorigin href="/makerportfolio/assets/five-ClQQ05wi.bin">
@@ -17,14 +18,74 @@
 <body>
 <canvas id="gl"></canvas>
 <h1>Maker Portfolio</h1>
-<span id="name">Zimeng Xiong</span>
+<a id="name" href="/">Zimeng Xiong</a>
 <nav id="tags"></nav>
-<nav id="foot">
-<a href="/makerportfolio/compliant-printer/">Compliant Mechanism 3D Printer</a>
-<a href="/makerportfolio/robot-arm/">Robot Arm Interplay</a>
-<a href="/makerportfolio/5-axis-printer/">Growing a 5-Axis Printer</a>
-<a href="/makerportfolio/scrapnc/">ScrapNC CNC</a>
+<nav id="dir" aria-label="Links">
+<section data-id="compliant-printer">
+<h2><a href="#compliant-printer">Compliant Mechanism 3D Printer</a></h2>
+<ul>
+<li><a href="/makerportfolio/compliant-printer/">3D Interactive Playground</a></li>
+</ul>
+</section>
+<section data-id="robot-arm">
+<h2><a href="#robot-arm">Robot Arm Interplay</a></h2>
+<ul>
+<li><a href="/makerportfolio/robot-arm/">3D Dual-Arm Cell</a></li>
+<li><a href="https://pancake.cooking/" target="_blank" rel="noopener noreferrer">PancakeSlicer</a></li>
+<li><a href="https://www.youtube.com/watch?v=0gQly_oyI1k" target="_blank" rel="noopener noreferrer">Non-Planar Animation</a></li>
+<li><a href="https://www.youtube.com/watch?v=cRSoVq_reGQ" target="_blank" rel="noopener noreferrer">Non-Planar Video</a></li>
+</ul>
+</section>
+<section data-id="5-axis-printer">
+<h2><a href="#5-axis-printer">Growing a 5-Axis Printer</a></h2>
+<ul>
+<li><a href="/makerportfolio/5-axis-printer/">3D Printer &amp; Generative Solver</a></li>
+<li><a href="https://demo5x.pancake.cooking/" target="_blank" rel="noopener noreferrer">PancakeSlicer 5-Axis Demo</a></li>
+<li><a href="https://x.com/zimengxiong/status/2081520999741469028" target="_blank" rel="noopener noreferrer">Build Thread on X</a></li>
+</ul>
+</section>
+<section data-id="scrapnc">
+<h2><a href="#scrapnc">ScrapNC CNC</a></h2>
+<ul>
+<li><a href="/makerportfolio/scrapnc/">3D Machine &amp; Sample Cuts</a></li>
+<li><a href="https://github.com/ZimengXiong/ScrapNC" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://www.printables.com/model/1347866-scrapnc-low-cost-cnc-router-from-3d-printer-compon" target="_blank" rel="noopener noreferrer">Printables (CAD/STL)</a></li>
+</ul>
+</section>
+<section data-id="garage-door">
+<h2><a href="#garage-door">Garage Door Controller</a></h2>
+<ul>
+<li>ESP32 on the wall button</li>
+<li>Optocoupler</li>
+<li>Vision classifier</li>
+</ul>
+</section>
+<section data-id="swipe-type">
+<h2><a href="#swipe-type">SwipeType</a></h2>
+<ul>
+<li><a href="https://swipetype.zimengxiong.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></li>
+<li><a href="https://github.com/ZimengXiong/swipeType" target="_blank" rel="noopener noreferrer">swipeType on GitHub</a></li>
+<li><a href="https://github.com/ZimengXiong/drawSwipePredictor" target="_blank" rel="noopener noreferrer">drawSwipePredictor on GitHub</a></li>
+</ul>
+</section>
+<section data-id="square-corners">
+<h2><a href="#square-corners">macOS Square Window Corners</a></h2>
+<ul>
+<li><a href="https://github.com/ZimengXiong/MacOS-Square-Window-Corners" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://youtu.be/EtYKlzFWAcw?t=671" target="_blank" rel="noopener noreferrer">YouTube Walkthrough</a></li>
+</ul>
+</section>
+<section data-id="elsewhere">
+<h2><a href="#elsewhere">Elsewhere</a></h2>
+<ul>
+<li><a href="/">zime.ng</a><a href="https://pancake.cooking/" target="_blank" rel="noopener noreferrer">PancakeSlicer</a><a href="https://github.com/ZimengXiong/PancakeSlicer" target="_blank" rel="noopener noreferrer" aria-label="PancakeSlicer on GitHub">GitHub</a></li>
+<li><a href="/things/">things</a><a href="https://tinytouch.zimengxiong.com" target="_blank" rel="noopener noreferrer">tinyTouch</a><a href="https://github.com/ZimengXiong/tinyTouch" target="_blank" rel="noopener noreferrer" aria-label="tinyTouch on GitHub">GitHub</a></li>
+<li><a href="https://github.com/ZimengXiong" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.winmux.dev/" target="_blank" rel="noopener noreferrer">WinMux</a><a href="https://github.com/ZimengXiong/WinMux" target="_blank" rel="noopener noreferrer" aria-label="WinMux on GitHub">GitHub</a></li>
+<li><a href="https://www.youtube.com/@alpacaengineering" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+<li><a href="https://x.com/zimengxiong" target="_blank" rel="noopener noreferrer">X</a></li>
+</ul>
+</section>
 </nav>
-<a id="home" href="/">zime.ng</a>
+<a id="all" href="#links" role="button" aria-controls="dir">All Links</a>
 </body>
 </html>

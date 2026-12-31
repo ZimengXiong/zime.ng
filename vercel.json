@@ -236,102 +236,102 @@
     },
     {
       "source": "/makerportfolio/garage-door",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/makerportfolio/garage-door/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/makerportfolio/garage",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/makerportfolio/garage/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/garage",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/garage/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/garage-door",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/garage-door/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#garage-door",
       "permanent": false
     },
     {
       "source": "/makerportfolio/swipe-type",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/makerportfolio/swipe-type/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/makerportfolio/swipe",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/makerportfolio/swipe/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/swipe",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/swipe/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/swipe-type",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/swipe-type/",
-      "destination": "/makerportfolio/",
+      "destination": "/makerportfolio/#swipe-type",
       "permanent": false
     },
     {
       "source": "/makerportfolio/square-corners",
-      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "destination": "/makerportfolio/#square-corners",
       "permanent": false
     },
     {
       "source": "/makerportfolio/square-corners/",
-      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "destination": "/makerportfolio/#square-corners",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/square-corners",
-      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "destination": "/makerportfolio/#square-corners",
       "permanent": false
     },
     {
       "source": "/maker-portfolio/square-corners/",
-      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "destination": "/makerportfolio/#square-corners",
       "permanent": false
     },
     {
