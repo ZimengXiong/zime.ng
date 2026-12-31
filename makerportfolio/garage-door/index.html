@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Door Controller</title>
+<link rel="icon" href="data:,">
+  <link rel="stylesheet" crossorigin href="/makerportfolio/assets/style-DIeMm1JU.css">
+</head>
+<body>
+<header>
+<h1>Garage Door Controller</h1>
+<a id="back" href="/makerportfolio/">← Maker Portfolio</a>
+</header>
+<main style="--shape: 1.312">
+<img src="/makerportfolio/assets/garage-door-2000-BpZxiXhJ.webp" srcset="/makerportfolio/assets/garage-door-1000-B7AImdge.webp 1000w, /makerportfolio/assets/garage-door-2000-BpZxiXhJ.webp 2000w" sizes="(max-width: 960px) 100vw, 70vw" width="2000" height="1524" alt="Garage wall button wired to an ESP32 on a green prototyping board">
+<div>
+<p>My garage opener talks to its wall button over a proprietary 24 V line. I soldered an optocoupler across the button pads, and an ESP32 presses it when I tap the button on my phone.</p>
+<p>To know if the door is open, I trained a classifier on frames from the camera already in the garage. It runs on my home server and checks the door every second.</p>
+<table>
+<tr><th>Controller</th><td>ESP32 on 5 V USB-C</td></tr>
+<tr><th>Button press</th><td>500 ms through the optocoupler</td></tr>
+<tr><th>Model</th><td>MobileNetV3, 6 MB</td></tr>
+<tr><th>Training set</th><td>8,717 frames over 5 months</td></tr>
+<tr><th>Inference</th><td>6.3 ms on a CPU</td></tr>
+</table>
+</div>
+</main>
+</body>
+</html>
