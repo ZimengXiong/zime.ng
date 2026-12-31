@@ -28,7 +28,7 @@ let encoded = 0
 const pages = []
 const assets = new Set()
 
-const passthroughDirs = new Set(['compliant-printer'])
+const passthroughDirs = new Set(['makerportfolio'])
 
 async function copySite(dir = '') {
   for (const entry of await readdir(dir || '.', { withFileTypes: true })) {

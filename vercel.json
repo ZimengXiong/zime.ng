@@ -72,7 +72,7 @@
       ]
     },
     {
-      "source": "/compliant-printer/assets/(.*)",
+      "source": "/makerportfolio/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -85,8 +85,58 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/makerportfolio",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/compliant-printer",
+      "destination": "/makerportfolio/compliant-printer/",
+      "permanent": false
+    },
+    {
       "source": "/compliant-printer",
-      "destination": "/compliant-printer/",
+      "destination": "/makerportfolio/compliant-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/compliant-printer/",
+      "destination": "/makerportfolio/compliant-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/compliant-printer/(.*)",
+      "destination": "/makerportfolio/compliant-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/robot-arm",
+      "destination": "/makerportfolio/robot-arm/",
+      "permanent": false
+    },
+    {
+      "source": "/robot-arm",
+      "destination": "/makerportfolio/robot-arm/",
+      "permanent": false
+    },
+    {
+      "source": "/robot-arm/",
+      "destination": "/makerportfolio/robot-arm/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/5-axis-printer",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/5-axis-printer",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/5-axis-printer/",
+      "destination": "/makerportfolio/5-axis-printer/",
       "permanent": false
     },
     {
