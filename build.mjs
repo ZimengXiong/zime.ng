@@ -29,6 +29,21 @@ const pages = []
 const assets = new Set()
 
 const passthroughDirs = new Set(['makerportfolio'])
+const analytics = '<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="f6a81d49-dc5e-4d86-bc47-6bc9b20ac5b0"></script>'
+
+async function injectAnalytics(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      await injectAnalytics(file)
+    } else if (entry.isFile() && file.endsWith('.html')) {
+      const html = await readFile(file, 'utf8')
+      if (!html.includes('analytics.alpacawebservices.com/s.js') && html.includes('</head>')) {
+        await writeFile(file, html.replace('</head>', analytics + '\n</head>'))
+      }
+    }
+  }
+}
 
 async function copySite(dir = '') {
   for (const entry of await readdir(dir || '.', { withFileTypes: true })) {
@@ -36,7 +51,9 @@ async function copySite(dir = '') {
     const file = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       if (!dir && passthroughDirs.has(entry.name)) {
-        await cp(file, path.join(output, file), { recursive: true })
+        const dest = path.join(output, file)
+        await cp(file, dest, { recursive: true })
+        await injectAnalytics(dest)
         continue
       }
       await copySite(file)
@@ -201,7 +218,7 @@ function seo($, page) {
     ['meta', { name: 'twitter:title', content: meta.heading }]
   )
   const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': meta.graph(meta.description) }).replace(/</g, '\\u003c')
-  const html = tags.map(([tag, attrs]) => '<' + tag + Object.entries(attrs).map(([k, v]) => ' ' + k + '="' + escape(v) + '"').join('') + '>').join('\n') + '\n<script type="application/ld+json">' + graph + '</script>\n<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="f6a81d49-dc5e-4d86-bc47-6bc9b20ac5b0"></script>'
+  const html = tags.map(([tag, attrs]) => '<' + tag + Object.entries(attrs).map(([k, v]) => ' ' + k + '="' + escape(v) + '"').join('') + '>').join('\n') + '\n<script type="application/ld+json">' + graph + '</script>\n' + analytics
   $('head meta[name="description"], head link[rel="canonical"], head link[rel="icon"], head link[rel="apple-touch-icon"]').remove()
   $('title').text(meta.title).after('\n' + html)
 }
