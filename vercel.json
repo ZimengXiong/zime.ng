@@ -335,6 +335,16 @@
       "permanent": false
     },
     {
+      "source": "/makerportfolio/square-corners/video",
+      "destination": "https://youtu.be/EtYKlzFWAcw?t=671",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/square-corners/video/",
+      "destination": "https://youtu.be/EtYKlzFWAcw?t=671",
+      "permanent": false
+    },
+    {
       "source": "/blog",
       "destination": "/",
       "permanent": false
