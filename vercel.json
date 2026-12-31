@@ -90,7 +90,27 @@
       "permanent": false
     },
     {
+      "source": "/maker-portfolio",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
       "source": "/makerportfolio/compliant-printer",
+      "destination": "/makerportfolio/compliant-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/compliant-printer",
+      "destination": "/makerportfolio/compliant-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/compliant-printer/",
       "destination": "/makerportfolio/compliant-printer/",
       "permanent": false
     },
@@ -115,6 +135,16 @@
       "permanent": false
     },
     {
+      "source": "/maker-portfolio/robot-arm",
+      "destination": "/makerportfolio/robot-arm/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/robot-arm/",
+      "destination": "/makerportfolio/robot-arm/",
+      "permanent": false
+    },
+    {
       "source": "/robot-arm",
       "destination": "/makerportfolio/robot-arm/",
       "permanent": false
@@ -126,6 +156,46 @@
     },
     {
       "source": "/makerportfolio/5-axis-printer",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/5-axis-printer",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/5-axis-printer/",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/gen5",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/gen5/",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/gen5",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/gen5/",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/gen5",
+      "destination": "/makerportfolio/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/gen5/",
       "destination": "/makerportfolio/5-axis-printer/",
       "permanent": false
     },
@@ -145,6 +215,16 @@
       "permanent": false
     },
     {
+      "source": "/maker-portfolio/scrapnc",
+      "destination": "/makerportfolio/scrapnc/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/scrapnc/",
+      "destination": "/makerportfolio/scrapnc/",
+      "permanent": false
+    },
+    {
       "source": "/scrapnc",
       "destination": "/makerportfolio/scrapnc/",
       "permanent": false
@@ -152,6 +232,106 @@
     {
       "source": "/scrapnc/",
       "destination": "/makerportfolio/scrapnc/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/garage-door",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/garage-door/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/garage",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/garage/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/garage",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/garage/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/garage-door",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/garage-door/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/swipe-type",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/swipe-type/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/swipe",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/swipe/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/swipe",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/swipe/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/swipe-type",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/swipe-type/",
+      "destination": "/makerportfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/square-corners",
+      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "permanent": false
+    },
+    {
+      "source": "/makerportfolio/square-corners/",
+      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/square-corners",
+      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
+      "permanent": false
+    },
+    {
+      "source": "/maker-portfolio/square-corners/",
+      "destination": "https://github.com/ZimengXiong/MacOS-Square-Window-Corners",
       "permanent": false
     },
     {
