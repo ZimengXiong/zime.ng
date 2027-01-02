@@ -99,11 +99,11 @@
       ]
     },
     {
-      "source": "/(college-links|collegelinks|college-references|collegereferences|additional-links|college-refs)(.*)",
+      "source": "/(college-links|collegelinks|college-references|collegereferences|additional-links|college-refs|cornell-portfolio|makerportfolio|maker-portfolio)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "value": "noindex, nofollow, noarchive"
         }
       ]
     }

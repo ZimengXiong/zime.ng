@@ -41,6 +41,15 @@ const collegePages = {
   'college-refs': 'legacy'
 }
 
+const noindexMeta = '<meta name="robots" content="noindex, nofollow, noarchive">'
+
+function addNoIndex(html) {
+  if (/name="robots"/i.test(html)) return html
+  if (html.includes('<meta charset="utf-8">')) return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + noindexMeta)
+  if (html.includes('<head>')) return html.replace('<head>', '<head>\n' + noindexMeta)
+  return noindexMeta + '\n' + html
+}
+
 function addTracker(html, tag) {
   if (html.includes('analytics.alpacawebservices.com/s.js')) return html
   if (html.includes('</head>')) return html.replace('</head>', tag + '\n</head>')
@@ -56,7 +65,7 @@ async function injectAnalytics(dir, tag = analytics) {
       await injectAnalytics(file, tag)
     } else if (entry.isFile() && file.endsWith('.html')) {
       const html = await readFile(file, 'utf8')
-      const next = addTracker(html, tag)
+      const next = addNoIndex(addTracker(html, tag))
       if (next !== html) await writeFile(file, next)
     }
   }
@@ -78,7 +87,7 @@ async function mirrorEngineeringPortfolio(srcDir, dstDir) {
         .replace('<h1>Maker Portfolio</h1>', '<h1>Engineering Portfolio</h1>')
         .replace('← Maker Portfolio', '← Engineering Portfolio')
         .replace('<a id="more" href="/things/">More projects</a>', '<a id="more" href="/cornell-portfolio/art/">Art portfolio</a>')
-      html = addTracker(html, cornellAnalytics)
+      html = addNoIndex(addTracker(html, cornellAnalytics))
       await writeFile(dst, html)
     }
   }
@@ -98,8 +107,7 @@ async function mirrorCollegeMaker(srcDir, dstDir, slug) {
         .replace(/href="\/makerportfolio\/(?!assets\/)/g, `href="/${slug}/maker/`)
         .replace('<a id="name" href="/">Zimeng Xiong</a>', `<a id="name" href="/${slug}">Zimeng Xiong</a>`)
         .replace('<a id="more" href="/things/">More projects</a>', `<a id="more" href="/${slug}/art/">Art portfolio</a>`)
-        .replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"')
-      html = addTracker(html, collegeAnalytics)
+      html = addNoIndex(addTracker(html, collegeAnalytics))
       await writeFile(dst, html)
     }
   }
@@ -109,10 +117,10 @@ async function mirrorCollegeArt(dstDir, slug) {
   await mkdir(dstDir, { recursive: true })
   let html = await readFile('cornell-portfolio/art/index.html', 'utf8')
   html = html
-    .replace('<base href="/cornell-portfolio/art/">\n', '<meta name="robots" content="noindex, nofollow">\n')
+    .replace('<base href="/cornell-portfolio/art/">\n', '')
     .replace('<a id="back" href="/cornell-portfolio/">← Cornell Portfolio</a>', `<a id="back" href="/${slug}">← Back to links</a>`)
     .replace('<script type="module" src="main.js"></script>', '<script type="module" src="/cornell-portfolio/art/main.js"></script>')
-  html = addTracker(html, collegeAnalytics)
+  html = addNoIndex(addTracker(html, collegeAnalytics))
   await writeFile(path.join(dstDir, 'index.html'), html)
 }
 
