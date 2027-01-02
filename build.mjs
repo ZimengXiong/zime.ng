@@ -31,6 +31,15 @@ const assets = new Set()
 const passthroughDirs = new Set(['makerportfolio', 'cornell-portfolio'])
 const analytics = '<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="f6a81d49-dc5e-4d86-bc47-6bc9b20ac5b0"></script>'
 const cornellAnalytics = '<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="ada076d5-e382-4e21-8e99-be785b3d944a"></script>'
+const collegeAnalytics = '<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="a9904a6b-0bab-4c22-9cff-bc4664b44d63"></script>'
+const collegePages = {
+  'college-links': 'cornell',
+  collegelinks: 'cmu',
+  'college-references': 'caltech',
+  collegereferences: 'penn',
+  'additional-links': 'stanford',
+  'college-refs': 'legacy'
+}
 
 function addTracker(html, tag) {
   if (html.includes('analytics.alpacawebservices.com/s.js')) return html
@@ -75,11 +84,55 @@ async function mirrorEngineeringPortfolio(srcDir, dstDir) {
   }
 }
 
+async function mirrorCollegeMaker(srcDir, dstDir, slug) {
+  await mkdir(dstDir, { recursive: true })
+  for (const entry of await readdir(srcDir, { withFileTypes: true })) {
+    if (entry.name === 'assets') continue
+    const src = path.join(srcDir, entry.name)
+    const dst = path.join(dstDir, entry.name)
+    if (entry.isDirectory()) {
+      await mirrorCollegeMaker(src, dst, slug)
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      let html = await readFile(src, 'utf8')
+      html = html
+        .replace(/href="\/makerportfolio\/(?!assets\/)/g, `href="/${slug}/maker/`)
+        .replace('<a id="name" href="/">Zimeng Xiong</a>', `<a id="name" href="/${slug}">Zimeng Xiong</a>`)
+        .replace('<a id="more" href="/things/">More projects</a>', `<a id="more" href="/${slug}/art/">Art portfolio</a>`)
+        .replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"')
+      html = addTracker(html, collegeAnalytics)
+      await writeFile(dst, html)
+    }
+  }
+}
+
+async function mirrorCollegeArt(dstDir, slug) {
+  await mkdir(dstDir, { recursive: true })
+  let html = await readFile('cornell-portfolio/art/index.html', 'utf8')
+  html = html
+    .replace('<base href="/cornell-portfolio/art/">\n', '<meta name="robots" content="noindex, nofollow">\n')
+    .replace('<a id="back" href="/cornell-portfolio/">← Cornell Portfolio</a>', `<a id="back" href="/${slug}">← Back to links</a>`)
+    .replace('<script type="module" src="main.js"></script>', '<script type="module" src="/cornell-portfolio/art/main.js"></script>')
+  html = addTracker(html, collegeAnalytics)
+  await writeFile(path.join(dstDir, 'index.html'), html)
+}
+
+async function buildCollegePages() {
+  const html = addTracker(await readFile('college-links/index.html', 'utf8'), collegeAnalytics)
+  for (const [slug, school] of Object.entries(collegePages)) {
+    const dir = path.join(output, slug)
+    await mkdir(dir, { recursive: true })
+    await writeFile(path.join(dir, 'index.html'), html.replaceAll('{{school}}', school).replaceAll('{{slug}}', slug))
+    await mirrorCollegeMaker('makerportfolio', path.join(dir, 'maker'), slug)
+    await mirrorCollegeArt(path.join(dir, 'art'), slug)
+  }
+}
+
 async function copySite(dir = '') {
   for (const entry of await readdir(dir || '.', { withFileTypes: true })) {
     if (entry.name.startsWith('.') || ['node_modules', 'dist'].includes(entry.name)) continue
     const file = path.join(dir, entry.name)
     if (entry.isDirectory()) {
+      if (!dir && entry.name === 'college-links') continue
       if (!dir && passthroughDirs.has(entry.name)) {
         const dest = path.join(output, file)
         await cp(file, dest, { recursive: true })
@@ -279,6 +332,7 @@ function responsive(candidates, width, height) {
 await rm(output, { recursive: true, force: true })
 await copySite()
 await mirrorEngineeringPortfolio('makerportfolio', path.join(output, 'cornell-portfolio', 'engineering'))
+await buildCollegePages()
 await mkdir(path.join(output, cacheDir), { recursive: true })
 if (persist) await mkdir(cacheDir, { recursive: true })
 for (const page of pages) {

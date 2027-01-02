@@ -88,6 +88,24 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(college-links|collegelinks|college-references|collegereferences|additional-links|college-refs)/art/m/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(college-links|collegelinks|college-references|collegereferences|additional-links|college-refs)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "buildCommand": "npm run build",
@@ -422,6 +440,140 @@
       "source": "/about/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/college-links/art",
+      "destination": "/college-links/art/",
+      "permanent": false
+    },
+    {
+      "source": "/college-links/maker",
+      "destination": "/college-links/maker/",
+      "permanent": false
+    },
+    {
+      "source": "/collegelinks/art",
+      "destination": "/collegelinks/art/",
+      "permanent": false
+    },
+    {
+      "source": "/collegelinks/maker",
+      "destination": "/collegelinks/maker/",
+      "permanent": false
+    },
+    {
+      "source": "/college-references/art",
+      "destination": "/college-references/art/",
+      "permanent": false
+    },
+    {
+      "source": "/college-references/maker",
+      "destination": "/college-references/maker/",
+      "permanent": false
+    },
+    {
+      "source": "/collegereferences/art",
+      "destination": "/collegereferences/art/",
+      "permanent": false
+    },
+    {
+      "source": "/collegereferences/maker",
+      "destination": "/collegereferences/maker/",
+      "permanent": false
+    },
+    {
+      "source": "/additional-links/art",
+      "destination": "/additional-links/art/",
+      "permanent": false
+    },
+    {
+      "source": "/additional-links/maker",
+      "destination": "/additional-links/maker/",
+      "permanent": false
+    },
+    {
+      "source": "/college-refs/art",
+      "destination": "/college-refs/art/",
+      "permanent": false
+    },
+    {
+      "source": "/college-refs/maker",
+      "destination": "/college-refs/maker/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/college-links",
+      "destination": "/college-links/index.html"
+    },
+    {
+      "source": "/college-links/",
+      "destination": "/college-links/index.html"
+    },
+    {
+      "source": "/college-links/art/m/:file*",
+      "destination": "/cornell-portfolio/art/m/:file*"
+    },
+    {
+      "source": "/collegelinks",
+      "destination": "/collegelinks/index.html"
+    },
+    {
+      "source": "/collegelinks/",
+      "destination": "/collegelinks/index.html"
+    },
+    {
+      "source": "/collegelinks/art/m/:file*",
+      "destination": "/cornell-portfolio/art/m/:file*"
+    },
+    {
+      "source": "/college-references",
+      "destination": "/college-references/index.html"
+    },
+    {
+      "source": "/college-references/",
+      "destination": "/college-references/index.html"
+    },
+    {
+      "source": "/college-references/art/m/:file*",
+      "destination": "/cornell-portfolio/art/m/:file*"
+    },
+    {
+      "source": "/collegereferences",
+      "destination": "/collegereferences/index.html"
+    },
+    {
+      "source": "/collegereferences/",
+      "destination": "/collegereferences/index.html"
+    },
+    {
+      "source": "/collegereferences/art/m/:file*",
+      "destination": "/cornell-portfolio/art/m/:file*"
+    },
+    {
+      "source": "/additional-links",
+      "destination": "/additional-links/index.html"
+    },
+    {
+      "source": "/additional-links/",
+      "destination": "/additional-links/index.html"
+    },
+    {
+      "source": "/additional-links/art/m/:file*",
+      "destination": "/cornell-portfolio/art/m/:file*"
+    },
+    {
+      "source": "/college-refs",
+      "destination": "/college-refs/index.html"
+    },
+    {
+      "source": "/college-refs/",
+      "destination": "/college-refs/index.html"
+    },
+    {
+      "source": "/college-refs/art/m/:file*",
+      "destination": "/cornell-portfolio/art/m/:file*"
     }
   ]
 }
