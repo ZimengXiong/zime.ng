@@ -79,11 +79,70 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/cornell-portfolio/art/m/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
+    {
+      "source": "/cornell-portfolio",
+      "destination": "/cornell-portfolio/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/art",
+      "destination": "/cornell-portfolio/art/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering",
+      "destination": "/cornell-portfolio/engineering/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/compliant-printer",
+      "destination": "/cornell-portfolio/engineering/compliant-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/robot-arm",
+      "destination": "/cornell-portfolio/engineering/robot-arm/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/5-axis-printer",
+      "destination": "/cornell-portfolio/engineering/5-axis-printer/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/scrapnc",
+      "destination": "/cornell-portfolio/engineering/scrapnc/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/garage-door",
+      "destination": "/cornell-portfolio/engineering/garage-door/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/swipe-type",
+      "destination": "/cornell-portfolio/engineering/swipe-type/",
+      "permanent": false
+    },
+    {
+      "source": "/cornell-portfolio/engineering/square-corners",
+      "destination": "/cornell-portfolio/engineering/square-corners/",
+      "permanent": false
+    },
     {
       "source": "/makerportfolio",
       "destination": "/makerportfolio/",

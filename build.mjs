@@ -28,19 +28,49 @@ let encoded = 0
 const pages = []
 const assets = new Set()
 
-const passthroughDirs = new Set(['makerportfolio'])
+const passthroughDirs = new Set(['makerportfolio', 'cornell-portfolio'])
 const analytics = '<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="f6a81d49-dc5e-4d86-bc47-6bc9b20ac5b0"></script>'
+const cornellAnalytics = '<script defer src="https://analytics.alpacawebservices.com/s.js" data-website-id="ada076d5-e382-4e21-8e99-be785b3d944a"></script>'
 
-async function injectAnalytics(dir) {
+function addTracker(html, tag) {
+  if (html.includes('analytics.alpacawebservices.com/s.js')) return html
+  if (html.includes('</head>')) return html.replace('</head>', tag + '\n</head>')
+  if (html.includes('<script type="module"')) return html.replace('<script type="module"', tag + '\n<script type="module"')
+  if (html.includes('</html>')) return html.replace('</html>', tag + '\n</html>')
+  return html + '\n' + tag
+}
+
+async function injectAnalytics(dir, tag = analytics) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      await injectAnalytics(file)
+      await injectAnalytics(file, tag)
     } else if (entry.isFile() && file.endsWith('.html')) {
       const html = await readFile(file, 'utf8')
-      if (!html.includes('analytics.alpacawebservices.com/s.js') && html.includes('</head>')) {
-        await writeFile(file, html.replace('</head>', analytics + '\n</head>'))
-      }
+      const next = addTracker(html, tag)
+      if (next !== html) await writeFile(file, next)
+    }
+  }
+}
+
+async function mirrorEngineeringPortfolio(srcDir, dstDir) {
+  await mkdir(dstDir, { recursive: true })
+  for (const entry of await readdir(srcDir, { withFileTypes: true })) {
+    if (entry.name === 'assets') continue
+    const src = path.join(srcDir, entry.name)
+    const dst = path.join(dstDir, entry.name)
+    if (entry.isDirectory()) {
+      await mirrorEngineeringPortfolio(src, dst)
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      let html = await readFile(src, 'utf8')
+      html = html
+        .replace(/href="\/makerportfolio\/(?!assets\/)/g, 'href="/cornell-portfolio/engineering/')
+        .replace('<title>Maker Portfolio</title>', '<title>Engineering Portfolio</title>')
+        .replace('<h1>Maker Portfolio</h1>', '<h1>Engineering Portfolio</h1>')
+        .replace('← Maker Portfolio', '← Engineering Portfolio')
+        .replace('<a id="more" href="/things/">More projects</a>', '<a id="more" href="/cornell-portfolio/art/">Art portfolio</a>')
+      html = addTracker(html, cornellAnalytics)
+      await writeFile(dst, html)
     }
   }
 }
@@ -53,7 +83,7 @@ async function copySite(dir = '') {
       if (!dir && passthroughDirs.has(entry.name)) {
         const dest = path.join(output, file)
         await cp(file, dest, { recursive: true })
-        await injectAnalytics(dest)
+        await injectAnalytics(dest, entry.name === 'cornell-portfolio' ? cornellAnalytics : analytics)
         continue
       }
       await copySite(file)
@@ -248,6 +278,7 @@ function responsive(candidates, width, height) {
 
 await rm(output, { recursive: true, force: true })
 await copySite()
+await mirrorEngineeringPortfolio('makerportfolio', path.join(output, 'cornell-portfolio', 'engineering'))
 await mkdir(path.join(output, cacheDir), { recursive: true })
 if (persist) await mkdir(cacheDir, { recursive: true })
 for (const page of pages) {

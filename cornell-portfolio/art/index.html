@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<base href="/cornell-portfolio/art/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What we carry</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23ffd400' d='M0 0h8v8H0z'/><circle cx='4' cy='4' r='2.4' fill='%2307070a'/></svg>">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#d8b400;overflow:hidden;overscroll-behavior:none}
+body{font:15px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink,#0b0b0d);transition:color .5s;-webkit-font-smoothing:antialiased}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;cursor:grab;-webkit-user-select:none;user-select:none}
+canvas:active{cursor:grabbing}
+button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+h1,p{margin:0}
+h1{font-size:22px;line-height:1.25;font-weight:600}
+#say{position:fixed;left:28px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:min(560px,calc(100vw - 40px));pointer-events:none;transition:opacity .3s}
+#say p{margin-top:4px}
+nav{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex}
+nav button{min-width:32px;height:36px;padding:0 8px;line-height:36px;text-align:center;opacity:.55;font-variant-numeric:tabular-nums;transition:opacity .2s}
+nav button:hover,nav button[aria-current]{opacity:1}
+nav button[aria-current]{font-weight:600}
+nav button:last-child{margin-left:10px}
+#grow{position:fixed;right:28px;bottom:calc(20px + env(safe-area-inset-bottom));width:300px;display:flex;align-items:center;gap:16px;transition:opacity .3s}
+#grow output{width:64px;font-variant-numeric:tabular-nums;white-space:nowrap}
+input{color:inherit;-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:36px;margin:0;background:none;cursor:ew-resize;touch-action:none}
+input::-webkit-slider-runnable-track{height:2px;background:color-mix(in srgb,currentColor 45%,transparent)}
+input::-moz-range-track{height:2px;background:color-mix(in srgb,currentColor 45%,transparent)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:20px;margin-top:-9px;background:currentColor;border:0;border-radius:0}
+input::-moz-range-thumb{width:8px;height:20px;background:currentColor;border:0;border-radius:0}
+#intro{position:fixed;left:28px;top:24px;max-width:min(560px,calc(100vw - 40px));color:#fff;pointer-events:none;transition:opacity .3s}
+#back{position:fixed;right:28px;top:24px;color:var(--ink,#0b0b0d);text-decoration:none;opacity:.65;transition:opacity .2s,color .5s;z-index:2}
+#back:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+#names button{position:fixed;left:0;top:0;white-space:nowrap;padding:6px 0;transition:opacity .3s}
+.off{opacity:0!important;pointer-events:none!important;visibility:hidden;transition:opacity .3s,visibility 0s .3s!important}
+@media(max-width:760px){
+#say{left:20px;bottom:calc(112px + env(safe-area-inset-bottom))}
+#intro{left:20px;top:18px}
+#back{right:20px;top:18px;font-size:13px}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-between}
+nav button{min-width:24px;padding:0 4px}
+nav button:last-child{margin-left:0}
+#grow{left:20px;right:20px;width:auto;bottom:calc(58px + env(safe-area-inset-bottom))}
+#names button{font-size:13px}
+}
+</style>
+<canvas aria-label="3D view"></canvas>
+<a id="back" href="/cornell-portfolio/">← Cornell Portfolio</a>
+<div id="intro" class="off"><h1>What we carry</h1><p>Each of these began as a posed body, and what remains is what held the weight.</p></div>
+<div id="names"></div>
+<div id="say"><h1></h1><p></p></div>
+<div id="grow"><input type="range" min="0" step="1" aria-label="Solver step"><output></output></div>
+<nav></nav>
+<script type="module" src="main.js"></script>
+</html>
